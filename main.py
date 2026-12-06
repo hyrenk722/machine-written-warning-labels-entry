@@ -15,15 +15,20 @@ LABEL = (
 )
 
 
-def check_gate(text):
-    """Return True only if text passes the competition gate."""
+def validate(text):
+    """Check every gate rule for the entry text; True means it passes."""
     if not isinstance(text, str):
         return False
-    if not (1 <= len(text) <= 200):
+    if len(text) < 1 or len(text) > 200:
         return False
     if text.strip() == "":
         return False
     return True
+
+
+def check_gate(text):
+    """Gate entry point: delegates all checks to validate()."""
+    return validate(text)
 
 
 def main():
